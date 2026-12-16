@@ -21,6 +21,7 @@ from sqlmodel import Field, SQLModel
 class VaccineType(StrEnum):
     C6CV = "C6CV"
     DEWORMING = "Deworming"
+    GROOMING = "Grooming"
     RABIES = "Rabies"
     PUPPY = "PUPPY"
     C4CV = "C4CV"

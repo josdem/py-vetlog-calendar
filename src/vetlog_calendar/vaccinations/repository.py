@@ -51,3 +51,9 @@ class VaccinationRepository:
         )
         self.session.exec(stmt)
         self.session.commit()
+
+    def find_pending_groomings(self) -> Sequence[Vaccination]:
+        stmt = select(Vaccination).where(
+            (Vaccination.status == "NEW") & (Vaccination.name == VaccineType.GROOMING)
+        )
+        return self.session.exec(stmt).all()

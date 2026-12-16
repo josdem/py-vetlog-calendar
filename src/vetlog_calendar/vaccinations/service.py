@@ -37,3 +37,7 @@ class VaccinationService:
     def delete_rabies_vaccinations_for_pet(self, pet_id: int) -> None:
         """Delete rabies vaccinations for pet"""
         self.repository.delete_rabies_vaccinations_for_pet(pet_id)
+
+    def get_pending_groomings(self) -> Sequence[Vaccination]:
+        """Return pending groomings"""
+        return self.repository.find_pending_groomings()
