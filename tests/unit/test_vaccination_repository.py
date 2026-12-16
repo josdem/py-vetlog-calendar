@@ -88,3 +88,27 @@ def test_delete_rabies_vaccinations_for_pet():
     assert any(value == pet_id for value in compiled_statement.params.values())
     assert any(value == "Rabies" for value in compiled_statement.params.values())
     assert any(value == "PENDING" for value in compiled_statement.params.values())
+
+def test_find_pending_groomings():
+    session = MagicMock(spec=Session)
+    repository = VaccinationRepository(session)
+    vaccination = Vaccination(
+        id=1,
+        pet_id=1,
+        name="Grooming",
+        date=datetime.now(),
+        status="NEW",
+    )
+    session.exec.return_value.all.return_value = [vaccination]
+    pending_groomings = repository.find_pending_groomings()
+    session.exec.assert_called_once()
+    statement = session.exec.call_args.args[0]
+    compiled_statement = statement.compile()
+    statement_text = str(compiled_statement)
+    assert "status" in statement_text
+    assert "name" in statement_text
+    assert any(value == "NEW" for value in compiled_statement.params.values())
+    assert any(value == "Grooming" for value in compiled_statement.params.values())
+    assert len(pending_groomings) == 1
+    assert pending_groomings[0].id == vaccination.id
+    assert pending_groomings[0].status == "NEW"    
