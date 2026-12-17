@@ -75,6 +75,7 @@ def vaccination():
         id=1, pet_id=1, name="C6CV", date=datetime(2026, 5, 21), status="NEW"
     )
 
+
 @pytest.fixture
 def grooming():
     return Vaccination(
@@ -318,6 +319,7 @@ def test_get_missing_pet_logs_event_description(pet, owner):
 def test_settings_missing_required_vars(clean_env):
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
 
 def test_get_grooming_event_description(pet, owner, grooming):
     mock_settings = MagicMock()
