@@ -15,13 +15,12 @@
 from vetlog_calendar.shared.config import get_settings
 
 
-VACCINE_TRANSLATIONS = {
-    "Rabies": "Rabia",
-}
-
-
 class Locale:
     """Locale class"""
+
+    VACCINE_TRANSLATIONS = {
+        "Rabies": "Rabia",
+    }
 
     def __init__(self, language: str = "en"):
         self.settings = get_settings()
