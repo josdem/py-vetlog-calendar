@@ -40,6 +40,12 @@ class Locale:
             return f"{owner} - Cita de desparasitación para {pet}"
         return f"{owner} - Deworming appointment for {pet}"
 
+    def get_grooming_event_title(self, owner: str, pet: str) -> str:
+        """Get the grooming event title based on language"""
+        if self.language == "es":
+            return f"{owner} - Validar cita de estética canina para {pet}"
+        return f"{owner} - Grooming appointment validation for {pet}"
+
     def get_pet_info(self, pet: str) -> str:
         """Get the pet info based on language"""
         if self.language == "es":

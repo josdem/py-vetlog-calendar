@@ -75,6 +75,12 @@ def vaccination():
         id=1, pet_id=1, name="C6CV", date=datetime(2026, 5, 21), status="NEW"
     )
 
+@pytest.fixture
+def grooming():
+    return Vaccination(
+        id=3, pet_id=1, name="Grooming", date=datetime(2026, 5, 21), status="NEW"
+    )
+
 
 def test_get_event_description(pet, vaccination, owner, mock_env_vars):
     helper = Helper(pet=pet, vaccination=vaccination, owner=owner, language="en")
@@ -312,3 +318,33 @@ def test_get_missing_pet_logs_event_description(pet, owner):
 def test_settings_missing_required_vars(clean_env):
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+def test_get_grooming_event_description(pet, owner, grooming):
+    mock_settings = MagicMock()
+    mock_settings.DEFAULT_EMAILS = [
+        "contact@josdem.io",
+        "support@vetlog.org",
+    ]
+    with patch(
+        "vetlog_calendar.shared.calendar_helper.get_settings",
+        return_value=mock_settings,
+    ):
+        helper = Helper(pet=pet, vaccination=grooming, owner=owner, language="en")
+        expected_description = {
+            "summary": "Jose - Grooming appointment validation for Sora",
+            "location": "Whatever works for you",
+            "description": """Jose Morales\n1234567890\n\nPlease validate grooming appointment for pet Sora since the last grooming was: 2026-05-21\n\nThank you for trusting Vetlog!\nhttps://vetlog.org/""",
+            "start": {
+                "dateTime": (datetime.now()).strftime("%Y-%m-%dT13:00:00-06:00"),
+                "timeZone": "UTC",
+            },
+            "end": {
+                "dateTime": (datetime.now()).strftime("%Y-%m-%dT13:15:00-06:00"),
+                "timeZone": "UTC",
+            },
+            "attendees": [
+                {"email": "contact@josdem.io"},
+                {"email": "support@vetlog.org"},
+            ],
+        }
+        assert helper.get_grooming_event() == expected_description
