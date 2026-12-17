@@ -73,6 +73,7 @@ def test_delete_rabies_vaccinations_for_pet(mock_repo):
     service.delete_rabies_vaccinations_for_pet(pet_id)
     mock_repo.delete_rabies_vaccinations_for_pet.assert_called_once_with(pet_id)
 
+
 def test_get_pending_groomings(mock_repo):
     """Get pending groomings"""
     service = VaccinationService(repository=mock_repo)
@@ -87,4 +88,4 @@ def test_get_pending_groomings(mock_repo):
     ]
     mock_repo.find_pending_groomings.return_value = groomings
     assert service.get_pending_groomings() == groomings
-    mock_repo.find_pending_groomings.assert_called_once()    
+    mock_repo.find_pending_groomings.assert_called_once()
