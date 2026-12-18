@@ -348,6 +348,13 @@ def test_list_pets_prints_pending_vaccinations(caplog):
     assert expected_output in caplog.text
 
 
+def test_vaccinations_cli_entry_point_delegates_to_list_vaccinations():
+    """list_vaccinations() CLI entry point delegates to list_vaccinations()"""
+    with patch("vetlog_calendar.main.list_vaccinations") as mock:
+        main.list_vaccinations(language="en")
+    mock.assert_called_once()
+
+
 def test_prints_pending_dewormings(caplog):
     """List pets with pending dewormings"""
 
