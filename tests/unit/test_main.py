@@ -112,6 +112,7 @@ def event():
         ],
     }
 
+
 def test_list_users_logs_users_with_pets_pending_vaccinations(caplog):
     """List all users with pet with pending vaccinations"""
 
@@ -395,7 +396,9 @@ def test_settings_missing_required_vars(clean_env):
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
 
+
 PATCH_TARGET = f"{main.__name__}.list_dewormings"
+
 
 def run_cli(monkeypatch, *args):
     """Run dewormings_cli with the given argv and return the mocked list_dewormings."""
@@ -404,11 +407,13 @@ def run_cli(monkeypatch, *args):
         main.dewormings_cli()
     return mock_list
 
+
 @pytest.mark.parametrize("lang", ["en", "es"])
 def test_dewormings_cli_entry_point_delegates_to_list_dewormings(monkeypatch, lang):
     """list_dewormings() CLI entry point delegates to list_dewormings()"""
     mock_list = run_cli(monkeypatch, "--language", lang)
     mock_list.assert_called_once_with(language=lang)
+
 
 def test_list_surgeries_without_logs(mocker):
     mock_calendar = mocker.Mock()
