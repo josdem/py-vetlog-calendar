@@ -18,6 +18,10 @@ from vetlog_calendar.shared.config import get_settings
 class Locale:
     """Locale class"""
 
+    VACCINE_TRANSLATIONS = {
+        "Rabies": "Rabia",
+    }
+
     def __init__(self, language: str = "en"):
         self.settings = get_settings()
         self.doctor_info_en = self.settings.DOCTOR_INFO
@@ -35,6 +39,12 @@ class Locale:
         if self.language == "es":
             return f"{owner} - Cita de desparasitación para {pet}"
         return f"{owner} - Deworming appointment for {pet}"
+
+    def get_grooming_event_title(self, owner: str, pet: str) -> str:
+        """Get the grooming event title based on language"""
+        if self.language == "es":
+            return f"{owner} - Validar cita de estética canina para {pet}"
+        return f"{owner} - Grooming appointment validation for {pet}"
 
     def get_pet_info(self, pet: str) -> str:
         """Get the pet info based on language"""
@@ -66,9 +76,11 @@ class Locale:
             return f"Cita de desparasitación para {pet} desde que la más reciente fue: {date}\n"
         return f"Deworming appointment for {pet} since the last deworming was: {date}\n"
 
-    VACCINE_TRANSLATIONS = {
-        "Rabies": "Rabia",
-    }
+    def get_grooming_description(self, pet: str, date: str) -> str:
+        """Get the grooming description based on language"""
+        if self.language == "es":
+            return f"Favor de validar cita de estética canina para {pet} desde que la más reciente fue: {date}\n"
+        return f"Please validate grooming appointment for pet {pet} since the last grooming was: {date}\n"
 
     def get_vaccine_type(self, name: str) -> str:
         """Get the vaccine type line (localized label + translated name), including a trailing newline."""
