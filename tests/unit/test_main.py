@@ -397,13 +397,22 @@ def test_settings_missing_required_vars(clean_env):
         Settings(_env_file=None)
 
 
-PATCH_TARGET = f"{main.__name__}.list_dewormings"
+PATCH_DEWORMINGS_TARGET = f"{main.__name__}.list_dewormings"
+PATCH_GROOMINGS_TARGET = f"{main.__name__}.list_groomings"
 
 
-def run_cli(monkeypatch, *args):
+def run_groomings_cli(monkeypatch, *args):
+    """Run groomings_cli with the given argv and return the mocked list_groomings."""
+    monkeypatch.setattr(sys, "argv", ["dewormings", *args])
+    with patch(PATCH_GROOMINGS_TARGET) as mock_list:
+        main.groomings_cli()
+    return mock_list
+
+
+def run_dewormings_cli(monkeypatch, *args):
     """Run dewormings_cli with the given argv and return the mocked list_dewormings."""
     monkeypatch.setattr(sys, "argv", ["dewormings", *args])
-    with patch(PATCH_TARGET) as mock_list:
+    with patch(PATCH_DEWORMINGS_TARGET) as mock_list:
         main.dewormings_cli()
     return mock_list
 
@@ -411,7 +420,14 @@ def run_cli(monkeypatch, *args):
 @pytest.mark.parametrize("lang", ["en", "es"])
 def test_dewormings_cli_entry_point_delegates_to_list_dewormings(monkeypatch, lang):
     """list_dewormings() CLI entry point delegates to list_dewormings()"""
-    mock_list = run_cli(monkeypatch, "--language", lang)
+    mock_list = run_dewormings_cli(monkeypatch, "--language", lang)
+    mock_list.assert_called_once_with(language=lang)
+
+
+@pytest.mark.parametrize("lang", ["en", "es"])
+def test_groomings_cli_entry_point_delegates_to_list_groomings(monkeypatch, lang):
+    """list_dewormings() CLI entry point delegates to list_groomings()"""
+    mock_list = run_groomings_cli(monkeypatch, "--language", lang)
     mock_list.assert_called_once_with(language=lang)
 
 
