@@ -435,3 +435,28 @@ def test_list_surgeries_without_logs(mocker):
 
     mock_calendar.list_surgeries.assert_called_once()
     assert mock_service.get_logs_by_date_range.call_count == 2
+
+
+def test_groomings_cli_entry_point_delegates_to_list_groomings():
+    """list_groomings() CLI entry point delegates to list_groomings()"""
+    with patch("vetlog_calendar.main.list_groomings") as mock:
+        main.list_groomings(language="en")
+    mock.assert_called_once()
+
+
+def test_list_groomings_send_google_calendar_event(mocker):
+    mock_calendar = mocker.Mock()
+    mock_service = mocker.Mock()
+    mock_service.get_pending_groomings.return_value = [vaccination()]
+
+    mocker.patch("vetlog_calendar.main.Calendar", return_value=mock_calendar)
+    mocker.patch("vetlog_calendar.main.VaccinationService", return_value=mock_service)
+    mocker.patch("vetlog_calendar.main.get_session")
+    mocker.patch("vetlog_calendar.main.PetRepository.find_by_id", return_value=pet())
+    mocker.patch("vetlog_calendar.main.UserRepository.find_by_id", return_value=owner())
+
+    from vetlog_calendar.main import list_groomings
+
+    list_groomings(calendar=mock_calendar, service=mock_service, language="en")
+
+    mock_calendar.create_event.assert_called_once()
