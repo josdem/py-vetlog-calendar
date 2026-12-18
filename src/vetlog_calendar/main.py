@@ -211,11 +211,13 @@ def list_groomings(
                 else user_repo.find_by_id(pet.user_id)
             )
             dto = VaccinationDTO(
-                {user.first_name} + {user.last_name}, pet.name, grooming.date
+                owner_name=f"{user.first_name} {user.last_name}",
+                pet_name=pet.name,
+                date=grooming.date,
             )
             pets_waiting_for_grooming[pet.id] = dto
             service.update_vaccination_status(grooming)
-        helper = Helper(pet=pet, vaccination=grooming, owner=None, language=language)
+        helper = Helper(pet=None, vaccination=None, owner=None, language=language)
         event = helper.get_grooming_event(pets_waiting_for_grooming)
         calendar.create_event(event)
         logger.info(event)

@@ -120,19 +120,17 @@ class Helper:
 
         doctor_info = self.locale.get_doctor_info()
         description_info = self.locale.get_grooming_description()
-        pet_list = "\n".join(
-            [
-                f"- {value.owner_name} - {key}: {value.pet_name} grooming on {value.date}"
-                for key, value in pets_waiting_for_grooming.items()
-            ]
-        )
+        pet_list = []
+        for key, value in pets_waiting_for_grooming.items():
+            pet_list.append(
+                f"- {value.owner_name} - ID: {key} - {value.pet_name} grooming on {value.date}\n"
+            )
+
         thank_you_info = self.locale.get_event_thanks()
         website_info = "https://vetlog.org/"
         body_info = f"{doctor_info}\n\n{description_info}\n{pet_list}\n{thank_you_info}\n{website_info}"
         event = {
-            "summary": self.locale.get_grooming_event_title(
-                owner=self.owner.first_name, pet=self.pet.name
-            ),
+            "summary": self.locale.get_grooming_event_title(),
             "location": self.locale.get_event_location(),
             "description": body_info,
             "start": {

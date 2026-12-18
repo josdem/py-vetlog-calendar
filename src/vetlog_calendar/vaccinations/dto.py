@@ -14,7 +14,10 @@
 
 from datetime import datetime
 
+from dataclasses import dataclass
 
+
+@dataclass(frozen=True)
 class VaccinationDTO:
     owner_name: str
     pet_name: str
