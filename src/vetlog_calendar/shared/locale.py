@@ -79,8 +79,8 @@ class Locale:
     def get_grooming_description(self, pet: str, date: str) -> str:
         """Get the grooming description based on language"""
         if self.language == "es":
-            return f"Favor de validar cita de estética canina para las siguientes máscotas\n"
-        return f"Please validate grooming appointment for the follwing pets\n"
+            return "Favor de validar cita de estética canina para las siguientes máscotas\n"
+        return "Please validate grooming appointment for the follwing pets\n"
 
     def get_vaccine_type(self, name: str) -> str:
         """Get the vaccine type line (localized label + translated name), including a trailing newline."""

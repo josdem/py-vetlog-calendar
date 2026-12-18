@@ -210,7 +210,9 @@ def list_groomings(
                 if pet.adopter_id is not None
                 else user_repo.find_by_id(pet.user_id)
             )
-            dto = VaccinationDTO({user.first_name} + {user.last_name}, pet.name, grooming.date)
+            dto = VaccinationDTO(
+                {user.first_name} + {user.last_name}, pet.name, grooming.date
+            )
             pets_waiting_for_grooming[pet.id] = dto
             service.update_vaccination_status(grooming)
         helper = Helper(pet=pet, vaccination=grooming, owner=None, language=language)

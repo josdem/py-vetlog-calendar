@@ -14,7 +14,8 @@
 
 from datetime import datetime
 
-class VaccinationDTO():
+
+class VaccinationDTO:
     owner_name: str
     pet_name: str
     date: datetime
