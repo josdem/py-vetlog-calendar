@@ -51,6 +51,12 @@ uv run vaccinations --language es
 # List pets with pending deworming
 uv run dewormings
 
+# Check pending gromings and create Google Calendar events
+uv run groomings
+
+# Check pending groomings and create Google Calendar events in Spanish
+uv run groomings --language es
+
 # Check if we have missing pet logs and create a Google Calendar event for the doctor
 uv run surgeries
 

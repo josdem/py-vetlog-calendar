@@ -13,6 +13,7 @@
 #  limitations under the License.
 
 import os
+import sys
 import pytest
 
 from unittest.mock import MagicMock, patch
@@ -396,11 +397,38 @@ def test_settings_missing_required_vars(clean_env):
         Settings(_env_file=None)
 
 
-def test_list_deworming_delegates_to_list_dewormings():
-    """list_deworming() CLI entry point delegates to list_dewormings()"""
-    with patch("vetlog_calendar.main.list_dewormings") as mock:
-        main.list_dewormings(language="en")
-    mock.assert_called_once()
+PATCH_DEWORMINGS_TARGET = f"{main.__name__}.list_dewormings"
+PATCH_GROOMINGS_TARGET = f"{main.__name__}.list_groomings"
+
+
+def run_groomings_cli(monkeypatch, *args):
+    """Run groomings_cli with the given argv and return the mocked list_groomings."""
+    monkeypatch.setattr(sys, "argv", ["dewormings", *args])
+    with patch(PATCH_GROOMINGS_TARGET) as mock_list:
+        main.groomings_cli()
+    return mock_list
+
+
+def run_dewormings_cli(monkeypatch, *args):
+    """Run dewormings_cli with the given argv and return the mocked list_dewormings."""
+    monkeypatch.setattr(sys, "argv", ["dewormings", *args])
+    with patch(PATCH_DEWORMINGS_TARGET) as mock_list:
+        main.dewormings_cli()
+    return mock_list
+
+
+@pytest.mark.parametrize("lang", ["en", "es"])
+def test_dewormings_cli_entry_point_delegates_to_list_dewormings(monkeypatch, lang):
+    """list_dewormings() CLI entry point delegates to list_dewormings()"""
+    mock_list = run_dewormings_cli(monkeypatch, "--language", lang)
+    mock_list.assert_called_once_with(language=lang)
+
+
+@pytest.mark.parametrize("lang", ["en", "es"])
+def test_groomings_cli_entry_point_delegates_to_list_groomings(monkeypatch, lang):
+    """list_dewormings() CLI entry point delegates to list_groomings()"""
+    mock_list = run_groomings_cli(monkeypatch, "--language", lang)
+    mock_list.assert_called_once_with(language=lang)
 
 
 def test_list_surgeries_without_logs(mocker):
@@ -435,3 +463,22 @@ def test_list_surgeries_without_logs(mocker):
 
     mock_calendar.list_surgeries.assert_called_once()
     assert mock_service.get_logs_by_date_range.call_count == 2
+
+
+def test_list_groomings_send_google_calendar_event(mocker):
+    mock_calendar = mocker.Mock()
+    mock_service = mocker.Mock()
+    mock_service.get_pending_groomings.return_value = [vaccination()]
+
+    mocker.patch("vetlog_calendar.main.Calendar", return_value=mock_calendar)
+    mocker.patch("vetlog_calendar.main.VaccinationService", return_value=mock_service)
+    mocker.patch("vetlog_calendar.main.get_session")
+    mocker.patch("vetlog_calendar.main.PetRepository.find_by_id", return_value=pet())
+    mocker.patch("vetlog_calendar.main.UserRepository.find_by_id", return_value=owner())
+
+    from vetlog_calendar.main import list_groomings
+
+    list_groomings(calendar=mock_calendar, service=mock_service, language="en")
+
+    mock_calendar.create_event.assert_called_once()
+    mock_service.update_vaccination_status.assert_called_once_with(vaccination())

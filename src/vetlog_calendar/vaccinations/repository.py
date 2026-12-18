@@ -12,6 +12,7 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License
 
+import datetime
 from typing import Sequence
 from sqlmodel import Session, delete, select, update
 
@@ -38,7 +39,7 @@ class VaccinationRepository:
         stmt = (
             update(Vaccination)
             .where(Vaccination.id == vaccination.id)
-            .values(status="PENDING")
+            .values(status="PENDING", date=datetime.datetime.now())
         )
         self.session.exec(stmt)
         self.session.commit()

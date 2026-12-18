@@ -1,6 +1,6 @@
 [project]
 name = "py-vetlog-calendar"
-version = "1.7.5"
+version = "1.7.6"
 description = "Vetlog appointments organizer"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -30,6 +30,7 @@ pets = "vetlog_calendar.main:list_pets"
 vaccinations = "vetlog_calendar.main:vaccinations_cli"
 dewormings = "vetlog_calendar.main:dewormings_cli"
 surgeries = "vetlog_calendar.main:surgeries_cli"
+groomings = "vetlog_calendar.main:groomings_cli"
 
 
 [build-system]
