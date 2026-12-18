@@ -460,3 +460,4 @@ def test_list_groomings_send_google_calendar_event(mocker):
     list_groomings(calendar=mock_calendar, service=mock_service, language="en")
 
     mock_calendar.create_event.assert_called_once()
+    mock_service.update_vaccination_status.assert_called_once_with(vaccination())

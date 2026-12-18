@@ -213,6 +213,7 @@ def list_groomings(
             )
             event = helper.get_grooming_event()
             calendar.create_event(event)
+            service.update_vaccination_status(grooming)
             logger.info(event)
 
 
