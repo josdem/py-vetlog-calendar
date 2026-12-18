@@ -201,6 +201,7 @@ def list_groomings(
         required_groomings = service.get_pending_groomings()
         logger.info("Found %s pending groomings", len(required_groomings))
 
+        pets_waiting_for_grooming = {}
         for grooming in required_groomings:
             pet = pet_repo.find_by_id(grooming.pet_id)
             user = (
@@ -208,13 +209,12 @@ def list_groomings(
                 if pet.adopter_id is not None
                 else user_repo.find_by_id(pet.user_id)
             )
-            helper = Helper(
-                pet=pet, vaccination=grooming, owner=user, language=language
-            )
-            event = helper.get_grooming_event()
-            calendar.create_event(event)
+            pets_waiting_for_grooming[user] = pet
             service.update_vaccination_status(grooming)
-            logger.info(event)
+        helper = Helper(pet=pet, vaccination=grooming, owner=None, language=language)
+        event = helper.get_grooming_event(pets_waiting_for_grooming)
+        calendar.create_event(event)
+        logger.info(event)
 
 
 def groomings_cli():
