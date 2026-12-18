@@ -23,6 +23,7 @@ from .users.repository import UserRepository
 from .pets.repository import PetRepository
 from .vaccinations.repository import VaccinationRepository, VaccineType
 from .vaccinations.service import VaccinationService
+from .vaccinations.dto import VaccinationDTO
 from .shared.calendar import Calendar
 from .shared.identifier_helper import get_vetlog_id
 from .shared.config import get_settings
@@ -209,7 +210,8 @@ def list_groomings(
                 if pet.adopter_id is not None
                 else user_repo.find_by_id(pet.user_id)
             )
-            pets_waiting_for_grooming[user] = pet
+            dto = VaccinationDTO({user.first_name} + {user.last_name}, pet.name, grooming.date)
+            pets_waiting_for_grooming[pet.id] = dto
             service.update_vaccination_status(grooming)
         helper = Helper(pet=pet, vaccination=grooming, owner=None, language=language)
         event = helper.get_grooming_event(pets_waiting_for_grooming)

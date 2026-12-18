@@ -117,16 +117,19 @@ class Helper:
         return event
 
     def get_grooming_event(self, pets_waiting_for_grooming) -> dict:
-        for key, value in pets_waiting_for_grooming.items():
-            print(f"{key - value}")
+        
         doctor_info = self.locale.get_doctor_info()
-        description_info = self.locale.get_grooming_description(
-            pet=self.pet.name, date=self.vaccination.date.strftime("%Y-%m-%d")
+        description_info = self.locale.get_grooming_description()
+        pet_list = "\n".join(
+            [
+                f"- {value.owner_name} - {key}: {value.pet_name} grooming on {value.date}"
+                for key, value in pets_waiting_for_grooming.items()
+            ]
         )
         thank_you_info = self.locale.get_event_thanks()
         website_info = "https://vetlog.org/"
         body_info = (
-            f"{doctor_info}\n\n{description_info}\n{thank_you_info}\n{website_info}"
+            f"{doctor_info}\n\n{description_info}\n{pet_list}\n{thank_you_info}\n{website_info}"
         )
         event = {
             "summary": self.locale.get_grooming_event_title(
