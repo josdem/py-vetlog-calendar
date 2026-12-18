@@ -111,6 +111,10 @@ def event():
         ],
     }
 
+def test_print_path_to_token_file(mock_env_vars):
+    """Test that the path to the token file is printed correctly"""
+    settings = Settings()
+    assert settings.TOKEN_PATH == "path/to/token.json"
 
 def test_list_users_logs_users_with_pets_pending_vaccinations(caplog):
     """List all users with pet with pending vaccinations"""
