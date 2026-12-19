@@ -120,11 +120,9 @@ class Helper:
 
         doctor_info = self.locale.get_doctor_info()
         description_info = self.locale.get_grooming_description()
-        pet_list = []
+        pet_list = ""
         for key, value in pets_waiting_for_grooming.items():
-            pet_list.append(
-                f"- {value.owner_name} - ID: {key} - {value.pet_name} grooming on {value.date}\n"
-            )
+            pet_list = f"{pet_list}- {value.owner_name} - ID({key}) - {value.pet_name} grooming: {value.date}\n"
 
         thank_you_info = self.locale.get_event_thanks()
         website_info = "https://vetlog.org/"
