@@ -229,32 +229,31 @@ def test_get_pet_logs_info_footer_english():
 def test_get_grooming_description_spanish():
     """Test that the grooming description is returned in Spanish"""
     locale = Locale(language="es")
-    description = locale.get_grooming_description(pet="Sora", date="2024-01-01")
+    description = locale.get_grooming_description()
     assert (
         description
-        == "Favor de validar cita de estética canina para Sora desde que la más reciente fue: 2024-01-01\n"
+        == "Favor de validar cita de estética canina para las siguientes máscotas:\n"
     )
 
 
 def test_get_grooming_description_english():
     """Test that the grooming description is returned in English"""
     locale = Locale(language="en")
-    description = locale.get_grooming_description(pet="Sora", date="2024-01-01")
+    description = locale.get_grooming_description()
     assert (
-        description
-        == "Please validate grooming appointment for pet Sora since the last grooming was: 2024-01-01\n"
+        description == "Please validate grooming appointment for the follwing pets:\n"
     )
 
 
 def test_get_grooming_event_title_spanish():
     """Test that the grooming event title is returned in Spanish"""
     locale = Locale(language="es")
-    title = locale.get_grooming_event_title(owner="Jose", pet="Sora")
-    assert title == "Jose - Validar cita de estética canina para Sora"
+    title = locale.get_grooming_event_title()
+    assert title == "Validación de estética canina"
 
 
 def test_get_grooming_event_title_english():
     """Test that the grooming event title is returned in English"""
     locale = Locale(language="en")
-    title = locale.get_grooming_event_title(owner="Jose", pet="Sora")
-    assert title == "Jose - Grooming appointment validation for Sora"
+    title = locale.get_grooming_event_title()
+    assert title == "Grooming appointment validation"

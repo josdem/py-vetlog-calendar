@@ -116,22 +116,19 @@ class Helper:
         }
         return event
 
-    def get_grooming_event(self) -> dict:
-        owner_info = (
-            f"{self.owner.first_name} {self.owner.last_name}\n{self.owner.mobile}\n"
-        )
-        description_info = self.locale.get_grooming_description(
-            pet=self.pet.name, date=self.vaccination.date.strftime("%Y-%m-%d")
-        )
+    def get_grooming_event(self, pets_waiting_for_grooming) -> dict:
+
+        doctor_info = self.locale.get_doctor_info()
+        description_info = self.locale.get_grooming_description()
+        pet_list = ""
+        for key, value in pets_waiting_for_grooming.items():
+            pet_list = f"{pet_list}- {value.owner_name} - ID({key}) - {value.pet_name} grooming: {value.date}\n"
+
         thank_you_info = self.locale.get_event_thanks()
         website_info = "https://vetlog.org/"
-        body_info = (
-            f"{owner_info}\n{description_info}\n{thank_you_info}\n{website_info}"
-        )
+        body_info = f"{doctor_info}\n\n{description_info}\n{pet_list}\n{thank_you_info}\n{website_info}"
         event = {
-            "summary": self.locale.get_grooming_event_title(
-                owner=self.owner.first_name, pet=self.pet.name
-            ),
+            "summary": self.locale.get_grooming_event_title(),
             "location": self.locale.get_event_location(),
             "description": body_info,
             "start": {

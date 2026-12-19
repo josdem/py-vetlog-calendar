@@ -23,6 +23,7 @@ from .users.repository import UserRepository
 from .pets.repository import PetRepository
 from .vaccinations.repository import VaccinationRepository, VaccineType
 from .vaccinations.service import VaccinationService
+from .vaccinations.dto import VaccinationDTO
 from .shared.calendar import Calendar
 from .shared.identifier_helper import get_vetlog_id
 from .shared.config import get_settings
@@ -201,6 +202,7 @@ def list_groomings(
         required_groomings = service.get_pending_groomings()
         logger.info("Found %s pending groomings", len(required_groomings))
 
+        pets_waiting_for_grooming = {}
         for grooming in required_groomings:
             pet = pet_repo.find_by_id(grooming.pet_id)
             user = (
@@ -208,13 +210,17 @@ def list_groomings(
                 if pet.adopter_id is not None
                 else user_repo.find_by_id(pet.user_id)
             )
-            helper = Helper(
-                pet=pet, vaccination=grooming, owner=user, language=language
+            dto = VaccinationDTO(
+                owner_name=f"{user.first_name} {user.last_name}",
+                pet_name=pet.name,
+                date=grooming.date,
             )
-            event = helper.get_grooming_event()
-            calendar.create_event(event)
+            pets_waiting_for_grooming[pet.id] = dto
             service.update_vaccination_status(grooming)
-            logger.info(event)
+        helper = Helper(pet=None, vaccination=None, owner=None, language=language)
+        event = helper.get_grooming_event(pets_waiting_for_grooming)
+        calendar.create_event(event)
+        logger.info(event)
 
 
 def groomings_cli():

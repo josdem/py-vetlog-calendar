@@ -22,6 +22,7 @@ from vetlog_calendar.pets.model import Pet
 from vetlog_calendar.shared.calendar_helper import Helper
 from vetlog_calendar.users.model import User
 from vetlog_calendar.vaccinations.model import Vaccination
+from vetlog_calendar.vaccinations.dto import VaccinationDTO
 
 from pydantic import ValidationError
 from vetlog_calendar.shared.config import Settings
@@ -322,6 +323,10 @@ def test_settings_missing_required_vars(clean_env):
 
 
 def test_get_grooming_event_description(pet, owner, grooming):
+    dto = VaccinationDTO(
+        owner_name="Jose", pet_name="Sora", date=datetime(2026, 12, 18)
+    )
+    pets_waiting_for_grooming = {1: dto}
     mock_settings = MagicMock()
     mock_settings.DEFAULT_EMAILS = [
         "contact@josdem.io",
@@ -333,9 +338,9 @@ def test_get_grooming_event_description(pet, owner, grooming):
     ):
         helper = Helper(pet=pet, vaccination=grooming, owner=owner, language="en")
         expected_description = {
-            "summary": "Jose - Grooming appointment validation for Sora",
+            "summary": "Grooming appointment validation",
             "location": "Whatever works for you",
-            "description": """Jose Morales\n1234567890\n\nPlease validate grooming appointment for pet Sora since the last grooming was: 2026-05-21\n\nThank you for trusting Vetlog!\nhttps://vetlog.org/""",
+            "description": """Dear Doctor,\n\nPlease validate grooming appointment for the follwing pets:\n\n- Jose - ID(1) - Sora grooming: 2026-12-18 00:00:00\n\nThank you for trusting Vetlog!\nhttps://vetlog.org/""",
             "start": {
                 "dateTime": (datetime.now()).strftime("%Y-%m-%dT13:00:00-06:00"),
                 "timeZone": "UTC",
@@ -349,4 +354,6 @@ def test_get_grooming_event_description(pet, owner, grooming):
                 {"email": "support@vetlog.org"},
             ],
         }
-        assert helper.get_grooming_event() == expected_description
+        assert (
+            helper.get_grooming_event(pets_waiting_for_grooming) == expected_description
+        )
