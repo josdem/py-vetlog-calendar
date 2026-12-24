@@ -324,7 +324,10 @@ def test_settings_missing_required_vars(clean_env):
 
 def test_get_grooming_event_description(pet, owner, grooming):
     dto = VaccinationDTO(
-        owner_name="Jose", pet_name="Sora", date=datetime(2026, 12, 18)
+        owner_name="Jose",
+        phone_number="1234567890",
+        pet_name="Sora",
+        date=datetime(2026, 12, 18),
     )
     pets_waiting_for_grooming = {1: dto}
     mock_settings = MagicMock()
@@ -340,7 +343,7 @@ def test_get_grooming_event_description(pet, owner, grooming):
         expected_description = {
             "summary": "Grooming appointment validation",
             "location": "Whatever works for you",
-            "description": """Dear Doctor,\n\nPlease validate grooming appointment for the follwing pets:\n\n- Jose - ID(1) - Sora grooming: 2026-12-18 00:00:00\n\nThank you for trusting Vetlog!\nhttps://vetlog.org/""",
+            "description": """Dear Doctor,\n\nPlease validate grooming appointment for the follwing pets:\n\n- Jose (1234567890) - ID(1) - Sora grooming: 2026-12-18 00:00:00\n\nThank you for trusting Vetlog!\nhttps://vetlog.org/""",
             "start": {
                 "dateTime": (datetime.now()).strftime("%Y-%m-%dT13:00:00-06:00"),
                 "timeZone": "UTC",
@@ -357,3 +360,19 @@ def test_get_grooming_event_description(pet, owner, grooming):
         assert (
             helper.get_grooming_event(pets_waiting_for_grooming) == expected_description
         )
+
+
+def test_get_grooming_event_description_without_phone_number(pet, owner, grooming):
+    dto = VaccinationDTO(
+        owner_name="Jose", pet_name="Sora", date=datetime(2026, 12, 18)
+    )
+    pets_waiting_for_grooming = {1: dto}
+    mock_settings = MagicMock()
+    mock_settings.DEFAULT_EMAILS = []
+    with patch(
+        "vetlog_calendar.shared.calendar_helper.get_settings",
+        return_value=mock_settings,
+    ):
+        helper = Helper(pet=pet, vaccination=grooming, owner=owner, language="en")
+        event = helper.get_grooming_event(pets_waiting_for_grooming)
+        assert "- Jose - ID(1) - Sora grooming: 2026-12-18 00:00:00" in event["description"]

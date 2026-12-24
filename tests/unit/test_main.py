@@ -481,4 +481,9 @@ def test_list_groomings_send_google_calendar_event(mocker):
     list_groomings(calendar=mock_calendar, service=mock_service, language="en")
 
     mock_calendar.create_event.assert_called_once()
+    created_event = mock_calendar.create_event.call_args[0][0]
+    assert (
+        "- Jose Morales (1234567890) - ID(1) - Sora grooming:"
+        in created_event["description"]
+    )
     mock_service.update_vaccination_status.assert_called_once_with(vaccination())

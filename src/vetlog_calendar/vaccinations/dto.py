@@ -22,3 +22,4 @@ class VaccinationDTO:
     owner_name: str
     pet_name: str
     date: datetime
+    phone_number: str | None = None
