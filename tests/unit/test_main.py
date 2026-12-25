@@ -482,3 +482,22 @@ def test_list_groomings_send_google_calendar_event(mocker):
 
     mock_calendar.create_event.assert_called_once()
     mock_service.update_vaccination_status.assert_called_once_with(vaccination())
+
+
+def test_list_groomings_not_send_google_calendar_event(mocker):
+    mock_calendar = mocker.Mock()
+    mock_service = mocker.Mock()
+    mock_service.get_pending_groomings.return_value = []
+
+    mocker.patch("vetlog_calendar.main.Calendar", return_value=mock_calendar)
+    mocker.patch("vetlog_calendar.main.VaccinationService", return_value=mock_service)
+    mocker.patch("vetlog_calendar.main.get_session")
+    mocker.patch("vetlog_calendar.main.PetRepository.find_by_id", return_value=pet())
+    mocker.patch("vetlog_calendar.main.UserRepository.find_by_id", return_value=owner())
+
+    from vetlog_calendar.main import list_groomings
+
+    list_groomings(calendar=mock_calendar, service=mock_service, language="en")
+
+    mock_calendar.create_event.assert_not_called()
+    mock_service.update_vaccination_status.assert_not_called()

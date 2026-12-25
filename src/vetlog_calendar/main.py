@@ -218,10 +218,13 @@ def list_groomings(
             )
             pets_waiting_for_grooming[pet.id] = dto
             service.update_vaccination_status(grooming)
-        helper = Helper(pet=None, vaccination=None, owner=None, language=language)
-        event = helper.get_grooming_event(pets_waiting_for_grooming)
-        calendar.create_event(event)
-        logger.info(event)
+        if not pets_waiting_for_grooming:
+            logger.info("No pets waiting for grooming")
+        else:
+            helper = Helper(pet=None, vaccination=None, owner=None, language=language)
+            event = helper.get_grooming_event(pets_waiting_for_grooming)
+            calendar.create_event(event)
+            logger.info(event)
 
 
 def groomings_cli():
