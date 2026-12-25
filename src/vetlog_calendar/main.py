@@ -212,6 +212,7 @@ def list_groomings(
             )
             dto = VaccinationDTO(
                 owner_name=f"{user.first_name} {user.last_name}",
+                owner_mobile=user.mobile,
                 pet_name=pet.name,
                 date=grooming.date,
             )

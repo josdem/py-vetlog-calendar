@@ -324,7 +324,10 @@ def test_settings_missing_required_vars(clean_env):
 
 def test_get_grooming_event_description(pet, owner, grooming):
     dto = VaccinationDTO(
-        owner_name="Jose", pet_name="Sora", date=datetime(2026, 12, 18)
+        owner_name="Jose",
+        owner_mobile="5512345678",
+        pet_name="Sora",
+        date=datetime(2026, 12, 18),
     )
     pets_waiting_for_grooming = {1: dto}
     mock_settings = MagicMock()
@@ -340,7 +343,7 @@ def test_get_grooming_event_description(pet, owner, grooming):
         expected_description = {
             "summary": "Grooming appointment validation",
             "location": "Whatever works for you",
-            "description": """Dear Doctor,\n\nPlease validate grooming appointment for the follwing pets:\n\n- Jose - ID(1) - Sora grooming: 2026-12-18 00:00:00\n\nThank you for trusting Vetlog!\nhttps://vetlog.org/""",
+            "description": """Dear Doctor,\n\nPlease validate grooming appointment for the follwing pets:\n\n- Jose (5512345678) - ID(1) - Sora grooming: 2026-12-18 00:00:00\n\nThank you for trusting Vetlog!\nhttps://vetlog.org/""",
             "start": {
                 "dateTime": (datetime.now()).strftime("%Y-%m-%dT13:00:00-06:00"),
                 "timeZone": "UTC",
