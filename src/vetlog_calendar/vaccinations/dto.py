@@ -20,6 +20,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class VaccinationDTO:
     owner_name: str
+    owner_email: str
     owner_mobile: str
     pet_name: str
     date: datetime
